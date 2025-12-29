@@ -1,0 +1,42 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+
+# Local automation scripts and internal docs (not for competition judges)
+*.bat
+*.txt
+!requirements.txt
+CLOUDFLARE_SETUP.md
+CLOUDFLARE_SIMPLE.txt
+DEPLOYMENT_CHECKLIST.txt
+GITHUB_CHECKLIST.md
+LOCAL_SETUP.md
+QUICK_START.md
+SETUP_INSTRUCTIONS.md
+WEEX_APPLICATION.md
+DEPLOYMENT_READY.md
+pre_push_check.py
+test_*.py

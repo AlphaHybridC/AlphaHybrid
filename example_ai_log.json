@@ -1,0 +1,156 @@
+{
+  "description": "Example AI log format submitted to WEEX API endpoint: POST /capi/v2/order/uploadAiLog",
+  "examples": [
+    {
+      "use_case": "AI confirms signal with parameter optimization",
+      "log": {
+        "orderId": 1234567890,
+        "stage": "Decision Making",
+        "model": "gemini-2.0-flash-exp",
+        "input": {
+          "prompt": "Analyze the following trading signal and market conditions. Evaluate signal quality, confluence factors, and provide decision with optimized parameters.",
+          "signal_data": {
+            "symbol": "BTCUSDT",
+            "direction": "LONG",
+            "entry_price": 42500,
+            "stop_loss": 41800,
+            "take_profit": 44200,
+            "timeframe": "4h"
+          },
+          "market_data": {
+            "current_price": 42485,
+            "24h_volume": 28450000000,
+            "volatility_atr": 850,
+            "rsi_14": 58.3,
+            "macd_histogram": 125.4,
+            "trend_1h": "bullish",
+            "trend_4h": "bullish",
+            "trend_1d": "bullish",
+            "support_levels": [41800, 40500],
+            "resistance_levels": [43200, 44800]
+          }
+        },
+        "output": {
+          "decision": "CONFIRMED_MODIFIED",
+          "confidence": 0.87,
+          "market_regime": "Bullish Momentum",
+          "signal_quality_score": 8.2,
+          "confluence_factors": 6,
+          "optimized_params": {
+            "entry_price": 42500,
+            "stop_loss": 40100,
+            "take_profit": 44900,
+            "position_multiplier": 1.1
+          },
+          "risk_reward_ratio": 3.2
+        },
+        "explanation": "Strong bullish momentum confirmed across multiple timeframes (1h/4h/1d all bullish). RSI at 58.3 shows strength without overbought conditions. MACD histogram positive and expanding. Volume profile supports continuation. 6 out of 7 confluence factors aligned: trend direction, momentum indicators, volume confirmation, volatility regime, support/resistance structure, and risk-reward optimization. Stop-loss widened to key support at 40100 to avoid noise. Take-profit extended to 44900 (next major resistance) for improved 1:3.2 risk-reward. Position size increased by 10% due to high confidence (0.87) and strong confluence."
+      }
+    },
+    {
+      "use_case": "AI rejects signal due to poor market conditions",
+      "log": {
+        "orderId": null,
+        "stage": "Signal Validation",
+        "model": "gemini-2.0-flash-exp",
+        "input": {
+          "prompt": "Analyze the following trading signal and market conditions. Evaluate signal quality, confluence factors, and provide decision.",
+          "signal_data": {
+            "symbol": "ETHUSDT",
+            "direction": "SHORT",
+            "entry_price": 2250,
+            "stop_loss": 2290,
+            "take_profit": 2180,
+            "timeframe": "1h"
+          },
+          "market_data": {
+            "current_price": 2248,
+            "24h_volume": 8200000000,
+            "volatility_atr": 45,
+            "rsi_14": 48.5,
+            "macd_histogram": -3.2,
+            "trend_1h": "bearish",
+            "trend_4h": "bullish",
+            "trend_1d": "bullish",
+            "support_levels": [2200, 2150],
+            "resistance_levels": [2280, 2320]
+          }
+        },
+        "output": {
+          "decision": "REJECTED",
+          "confidence": 0.34,
+          "market_regime": "Conflicting Signals",
+          "signal_quality_score": 3.8,
+          "confluence_factors": 2,
+          "rejection_reasons": [
+            "Multi-timeframe divergence (1h bearish vs 4h/1d bullish)",
+            "Low confluence (only 2/7 factors aligned)",
+            "Weak momentum (MACD histogram near zero)",
+            "Neutral RSI provides no directional edge",
+            "Risk-reward ratio suboptimal (1:1.75)",
+            "Low confidence score (0.34 < 0.60 threshold)"
+          ]
+        },
+        "explanation": "Signal rejected due to multiple risk factors. While 1h timeframe shows bearish structure, both 4h and 1d trends remain bullish, creating conflicting signals. Only 2 out of 7 confluence factors aligned (short-term price action and entry structure). MACD histogram at -3.2 shows weak bearish momentum. RSI at 48.5 is neutral, providing no directional conviction. Risk-reward ratio of 1:1.75 is below acceptable threshold. Overall confidence of 0.34 is significantly below the required 0.60 minimum. Recommended action: wait for stronger confluence or clearer market regime before entering position."
+      }
+    },
+    {
+      "use_case": "AI modifies position size based on market volatility",
+      "log": {
+        "orderId": 9876543210,
+        "stage": "Position Sizing",
+        "model": "gemini-2.0-flash-exp",
+        "input": {
+          "prompt": "Evaluate signal quality and determine optimal position sizing based on market volatility and confluence factors.",
+          "signal_data": {
+            "symbol": "SOLUSDT",
+            "direction": "LONG",
+            "entry_price": 98.50,
+            "stop_loss": 95.20,
+            "take_profit": 106.80,
+            "timeframe": "4h"
+          },
+          "market_data": {
+            "current_price": 98.45,
+            "24h_volume": 2100000000,
+            "volatility_atr": 4.8,
+            "volatility_percentile": 72,
+            "rsi_14": 62.1,
+            "trend_1h": "bullish",
+            "trend_4h": "bullish",
+            "trend_1d": "neutral",
+            "confluence_score": 0.71
+          }
+        },
+        "output": {
+          "decision": "CONFIRMED_MODIFIED",
+          "confidence": 0.71,
+          "market_regime": "Elevated Volatility",
+          "signal_quality_score": 7.1,
+          "confluence_factors": 5,
+          "optimized_params": {
+            "entry_price": 98.50,
+            "stop_loss": 95.20,
+            "take_profit": 106.80,
+            "position_multiplier": 0.75
+          },
+          "risk_reward_ratio": 2.5
+        },
+        "explanation": "Signal confirmed with moderate confidence (0.71). Bullish alignment across 1h and 4h timeframes, though 1d remains neutral. 5 out of 7 confluence factors present. However, volatility is elevated (72nd percentile, ATR at 4.8), indicating increased market uncertainty. Position size reduced to 75% of base allocation to account for volatility risk. This adaptive sizing maintains favorable risk-reward (1:2.5) while limiting exposure during volatile conditions. RSI at 62 shows momentum without extreme overbought levels. Stop-loss placement appropriate at recent swing low."
+      }
+    }
+  ],
+  "notes": {
+    "api_endpoint": "POST https://api-contract.weex.com/capi/v2/order/uploadAiLog",
+    "required_fields": [
+      "orderId (can be null for rejected signals)",
+      "stage (e.g., 'Decision Making', 'Signal Validation', 'Position Sizing')",
+      "model (AI model name and version)",
+      "input (JSON object with prompt and data)",
+      "output (JSON object with AI decision and analysis)",
+      "explanation (natural language reasoning, max 1000 characters)"
+    ],
+    "authentication": "Requires WEEX API credentials (ACCESS-KEY, ACCESS-SIGN, ACCESS-PASSPHRASE, ACCESS-TIMESTAMP)",
+    "compliance": "All logs demonstrate real AI involvement in decision-making process per WEEX AI Wars competition requirements"
+  }
+}
